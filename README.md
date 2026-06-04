@@ -1,19 +1,40 @@
-# Ragadozó-zsákmány szimulátor (Lotka–Volterra)
+Ragadozó-zsákmány populáció szimulátor
 
-Ez a kis projekt egy webes műszerfalat és egy parancssori szimulátort tartalmaz, amely a Lotka–Volterra ragadozó-zsákmány egyenletek Euler-módszerrel történő integrálásával demonstrálja a populációdinamikát.
+Ez egy egyszerű, statikus weboldal, amely a Lotka–Volterra egyenletek numerikus integrálásával (Euler-módszer) szemlélteti két faj — nyulak és farkasok — populációdinamikáját.
 
-Fájlok:
-- `index.html` — a webes felület
-- `style.css` — stílusok
-- `script.js` — kliens oldali szimulátor és Chart.js integráció
-- `compute.py` — egyszerű CLI szimulátor, JSON összegzéssel
+Fájlok
+- `index.html` — a weboldal (PyScript + Chart.js)
+- `style.css` — egyszerű stíluslap
+ - `presentation.md` — PPT/Slides vázlat a projekt bemutatásához
 
-Gyors indítás:
-- Nyisd meg `index.html`-t a böngésződben (kettős kattintás). A grafikon Chart.js-t CDN-ről tölti.
-- Parancssorban: `python compute.py` kiír egy JSON összegzést.
+Használat (lokálisan)
+1. Nyiss egy terminált a projekt mappájában (ahol az `index.html` található).
+2. Indíts egy egyszerű HTTP szervert (a PyScript megfelelő működéséhez ajánlott):
 
-GitHub Pages publikálás:
-1. Hozz létre egy új repozitóriumot GitHubon.
-2. Add hozzá az összes fájlt, commitold és push-old a `main` branch-re.
-3. GitHub > Settings > Pages: válaszd ki a `main` branch-et és a `/ (root)` könyvtárat, majd ments.
-4. A weboldalad elérhető lesz a GitHub Pages által generált URL-en.
+```powershell
+python -m http.server 8000
+```
+
+3. Nyisd meg a böngésződben: http://localhost:8000
+4. Állítsd be a paramétereket és kattints a "Futtatás" gombra.
+
+Új funkciók
+- RK4 integrátor: választható az Euler helyett (pontosabb integrálás)
+- Fázistér ábra: külön plot (Nyulak vs Farkasok)
+- CSV export: a "CSV export" gomb letölti a szimulációs adatokat
+- Paraméterek URL-ben: a beállítások a böngésző URL-jébe kerülnek, megoszthatók/bookmarkolhatók
+
+Dia vázlat
+- A `presentation.md` fájl egy egyszerű diasor-vázlat, amit átmásolhattok PowerPointba vagy Google Slides-ba a bemutatóhoz.
+
+Publikálás GitHub Pages-re
+1. Hozz létre egy új repository-t a GitHub-on és push-old fel a projekt fájlokat.
+2. A repository beállításaiban engedélyezd a GitHub Pages-t (Branch: `gh-pages` vagy `main`/`master` és root).
+3. A GitHub Pages néhány perc múlva élő URL-t ad, amit a beadáshoz használhattok.
+
+Megjegyzés
+- A projekt nem használ szerveroldali Python csomagokat — minden a kliensben fut PyScript segítségével, így megfelel az iskolai gépek korlátozásainak.
+- További fejlesztési ötletek: finomabb numerikus integrátor (Runge–Kutta), fázistér ábra, exportálás CSV-be, beállítások mentése URL-paraméterként.
+
+Készítette: (a csapat nevei)
+Dátum: 2026-04-17

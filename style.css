@@ -1,20 +1,367 @@
+/* Responsív, letisztult stílus a szimulátorhoz */
+:root {
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #2b8cbe;
+  --accent-dark: #1e5a8e;
+  --success: #16a34a;
+  --radius: 8px;
+}
 
-body{font-family:Segoe UI, Roboto, Arial, sans-serif;margin:0;padding:0;color:#222;background:linear-gradient(180deg,#f8fbff,#eef6ff)}
-header{background:#1565c0;color:#fff;padding:18px}
-header h1{margin:0;font-size:20px}
-.main-wrapper{max-width:1200px;margin:18px auto;padding:0 12px}
-main{display:flex;gap:20px;padding:18px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
-.controls{flex:0 0 360px;background:#fff;padding:16px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
-.control-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.control-label{width:150px;font-size:14px}
-.control-row input[type=range]{flex:1}
-.control-row input[type=number]{width:80px;padding:6px;border:1px solid #ccc;border-radius:4px}
-.buttons{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-button{padding:8px 12px;border-radius:6px;border:0;background:#1976d2;color:#fff;cursor:pointer}
-.chart{flex:1;min-width:300px;background:rgba(255,255,255,0.9);padding:12px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.04)}
-.chart canvas{width:100% !important;height:auto !important}
+* {
+  box-sizing: border-box;
+}
 
-@media (max-width:900px){
-	main{flex-direction:column}
-	.controls{width:100%;flex-basis:auto}
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #f7f9fc;
+  color: #111;
+  line-height: 1.5;
+}
+
+header {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  color: white;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+}
+
+header p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.95;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.controls {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.08);
+  height: fit-content;
+  position: sticky;
+  top: 1rem;
+}
+
+.controls h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.controls .row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.controls label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.controls input[type="number"],
+.controls input[type="range"],
+.controls select {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.controls input[type="number"],
+.controls select {
+  width: 100%;
+}
+
+.controls input[type="range"] {
+  cursor: pointer;
+  width: 100%;
+}
+
+.controls input[type="range"]:hover {
+  opacity: 0.8;
+}
+
+.controls span {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  flex: 1;
+  min-width: 120px;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.actions button#reset {
+  background: var(--muted);
+}
+
+.actions button#reset:hover {
+  background: #5a6370;
+}
+
+.actions button#export {
+  background: var(--success);
+}
+
+.actions button#export:hover {
+  background: #128a3d;
+}
+
+.status {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  color: #333;
+  font-size: 0.85rem;
+  background: #f0f4f8;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+
+.chart {
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(16, 24, 40, 0.08);
+}
+
+.chart h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.chart canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.chart h3 {
+  margin: 1.5rem 0 1rem 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+footer {
+  background: #f0f4f8;
+  border-top: 1px solid #ddd;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+/* Responsív: tablet és sima képernyő */
+@media (max-width: 900px) {
+  main {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .controls {
+    position: static;
+    margin-bottom: 1rem;
+  }
+
+  .controls .row {
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .controls label {
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .controls input[type="number"],
+  .controls input[type="range"],
+  .controls select {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .actions {
+    margin-top: 1rem;
+  }
+
+  .actions button {
+    flex: 1;
+    min-width: 100px;
+  }
+}
+
+/* Responsív: mobil */
+@media (max-width: 600px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    padding: 0;
+  }
+
+  header {
+    padding: 1rem;
+  }
+
+  header h1 {
+    font-size: 1.35rem;
+    margin-bottom: 0.25rem;
+  }
+
+  header p {
+    font-size: 0.85rem;
+  }
+
+  main {
+    padding: 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .controls {
+    padding: 1rem;
+  }
+
+  .controls h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .controls .row {
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .controls label {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+  }
+
+  .controls input[type="number"],
+  .controls input[type="range"],
+  .controls select {
+    width: 100%;
+    padding: 0.4rem;
+    font-size: 0.85rem;
+  }
+
+  .controls span {
+    font-size: 0.85rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    margin-top: 1rem;
+    gap: 0.5rem;
+  }
+
+  .actions button {
+    width: 100%;
+    min-width: auto;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .status {
+    font-size: 0.8rem;
+    padding: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .chart {
+    padding: 1rem;
+  }
+
+  .chart h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .chart h3 {
+    font-size: 1rem;
+    margin: 1rem 0 0.75rem 0;
+  }
+
+  .chart canvas {
+    max-width: 100%;
+  }
+
+  footer {
+    padding: 1rem 0.75rem;
+    font-size: 0.8rem;
+    margin-top: 1.5rem;
+  }
+}
+
+/* Nagyon kis képernyők */
+@media (max-width: 400px) {
+  header h1 {
+    font-size: 1.15rem;
+  }
+
+  header p {
+    font-size: 0.8rem;
+  }
+
+  .controls label {
+    font-size: 0.8rem;
+  }
+
+  main {
+    padding: 0.5rem;
+  }
+
+  .controls,
+  .chart {
+    padding: 0.75rem;
+  }
 }
